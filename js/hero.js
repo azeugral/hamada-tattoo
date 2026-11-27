@@ -39,17 +39,18 @@
     var tl = gsap.timeline({ defaults: { ease: 'expo.inOut' } });
     cards.forEach(function (c, i) {
       var r = c.getBoundingClientRect();
-      gsap.set(c, { x: cx - (r.left + r.width / 2), y: cy - (r.top + r.height / 2), rotation: (i % 2 ? 1 : -1) * (3 + i * 1.6), scale: .86, zIndex: 10 - i });
+      gsap.set(c, { x: cx - (r.left + r.width / 2), y: cy - (r.top + r.height / 2), rotation: (i % 2 ? 1 : -1) * (3 + i * 1.6), scale: .86, zIndex: 10 - i, force3D: true });
     });
     var sp = new SplitText(h.querySelector('.hm-nome'), { type: 'chars', charsClass: 'ch' });
     var resto = [h.querySelector('.hm-sup'), leg, h.querySelector('.hm-bts')];
     gsap.set(sp.chars, { yPercent: 105, opacity: 0 });
     gsap.set(resto, { opacity: 0, y: 14 });
     h.classList.add('pronto');
-    tl.to(cards, { x: 0, y: 0, rotation: 0, scale: 1, duration: 1.1, stagger: { each: .045, from: 'end' }, clearProps: 'zIndex' }, .15)
+    /* force3D fixo: sem isso o GSAP troca a camada 3D por 2D no último quadro e a peça inclinada "pula" */
+    tl.to(cards, { x: 0, y: 0, rotation: 0, scale: 1, duration: 1.1, force3D: true, stagger: { each: .045, from: 'end' } }, .15)
       .to(sp.chars, { yPercent: 0, opacity: 1, duration: .8, ease: 'expo.out', stagger: .035 }, .55)
       .to(resto, { opacity: 1, y: 0, duration: .6, ease: 'power2.out', stagger: .08 }, .85)
-      .add(function () { gsap.set(cards, { clearProps: 'scale' }); setTimeout(ciclo, 1200); });
+      .add(function () { setTimeout(ciclo, 1200); });
   }
 
   /* rolagem: as alas se afastam e o nome sobe, tudo amarrado na barra (scrub) */
