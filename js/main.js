@@ -70,7 +70,7 @@
     d.getElementById('ideia').value = 'Quero uma peça como esta do portfólio: ' + p.l + '.';
     var r = form.querySelector('input[name="estilo"][value="' + ESTILOS[p.t] + '"]'); if (r) r.checked = true;
     fechar();
-    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    window.lenis ? window.lenis.scrollTo(form, { offset: -80 }) : form.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
   lb.addEventListener('click', function (e) { if (e.target === lb) fechar(); });
   addEventListener('keydown', function (e) {

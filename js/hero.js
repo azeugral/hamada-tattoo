@@ -1,82 +1,74 @@
-/* Hero do Hamada: nome gigante em cima, o retrato do Ozzy (melhor retrato da Go Make Fest 2025) embaixo.
-   Ao rolar, a câmera entra no rosto até o sombreado ocupar a tela, e a frase dele aparece no fim.
-   Fluidez: a foto é desenhada num canvas do tamanho da tela (custo igual em qualquer zoom, sem
-   re-rasterizar a imagem grande a cada degrau), o progresso segue a rolagem com inércia,
-   nada lê layout durante a animação e o laço dorme quando a cena para. */
+/* Hero do Hamada (hero-kit: GSAP + ScrollTrigger + SplitText + Lenis).
+   As 6 peças premiadas chegam empilhadas no centro e se abrem em duas alas ao redor do nome (1,4 s).
+   A cada 5 s uma peça acende e a legenda diz o prêmio dela. Ao rolar, as alas se abrem para fora. */
 (function () {
-  var h = document.querySelector('.hz'); if (!h) return;
-  var pin = h.querySelector('.hz-pin'), peca = h.querySelector('.hz-peca'), nome = h.querySelector('.hz-nome');
-  var somem = [].slice.call(h.querySelectorAll('.hz-some')), fim = h.querySelector('.hz-fim'), vin = h.querySelector('.hz-vin');
-  var img = peca.querySelector('img');
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { h.classList.add('parado'); return; }
-  var F = { x: .47, y: .33 };
-  var topo = 0, total = 1, vw = 0, vh = 0, dpr = 1, base = null, alvo = 0, atual = 0, rodando = false, ultP = -1;
-  var cv = document.createElement('canvas'), ctx = cv.getContext('2d'), grande = null, pequena = null;
-  cv.className = 'hz-cv'; cv.setAttribute('aria-hidden', 'true');
-  function lim(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
-  function suave(x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
-  function medir() {
-    peca.style.transform = '';
-    var r = peca.getBoundingClientRect(), pr = pin.getBoundingClientRect();
-    base = { x: r.left - pr.left, y: r.top - pr.top, w: r.width, h: r.height };
-    topo = h.getBoundingClientRect().top + scrollY;
-    vw = pin.offsetWidth; vh = pin.offsetHeight; total = Math.max(1, h.offsetHeight - vh);
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr);
-    alvo = atual = lim((scrollY - topo) / total); ultP = -1; aplica(atual);
+  var h = document.querySelector('.hm'); if (!h) return;
+  var d = document, cards = [].slice.call(h.querySelectorAll('.hm-c')), txt = h.querySelector('.hm-txt');
+  var leg = h.querySelector('.hm-leg'), q = d.getElementById('hmQ'), p = d.getElementById('hmP');
+  var parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* rolagem suave do site inteiro; para quando a gaveta ou o lightbox trava o body */
+  if (window.Lenis && !parado) {
+    var lenis = new Lenis({ lerp: .11, anchors: { offset: -72 } }); window.lenis = lenis;
+    if (window.ScrollTrigger) lenis.on('scroll', ScrollTrigger.update);
+    if (window.gsap) { gsap.ticker.add(function (t) { lenis.raf(t * 1000); }); gsap.ticker.lagSmoothing(0); }
+    else (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(0);
+    new MutationObserver(function () { d.body.style.overflow === 'hidden' ? lenis.stop() : lenis.start(); })
+      .observe(d.body, { attributes: true, attributeFilter: ['style'] });
   }
-  function aplica(p) {
-    if (!base || Math.abs(p - ultP) < .0003) return; ultP = p;
-    var e = suave(lim(p / .82));
-    var S = Math.max(vw / base.w, vh / base.h) * 1.55, s = 1 + (S - 1) * e;
-    var ox = base.w * F.x, oy = base.h * F.y;
-    var tx = (vw / 2 - base.x - ox) * e, ty = (vh * .5 - base.y - oy) * e;
-    /* a moldura (sombra) acompanha por transform; a foto vai pro canvas */
-    peca.style.transform = 'translate3d(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px,0) scale(' + s.toFixed(4) + ')';
-    peca.classList.toggle('zoom', e > .02);
-    if (grande) {
-      var dx = base.x + ox * (1 - s) + tx, dy = base.y + oy * (1 - s) + ty, dw = base.w * s, dh = base.h * s;
-      var fonte = (dw * dpr < pequena.width * 1.05) ? pequena : grande;
-      /* recorta só o pedaço da foto que aparece na tela */
-      var kx = fonte.width / dw, ky = fonte.height / dh;
-      var vx0 = Math.max(0, -dx), vy0 = Math.max(0, -dy), vx1 = Math.min(dw, vw - dx), vy1 = Math.min(dh, vh - dy);
-      ctx.clearRect(0, 0, cv.width, cv.height);
-      if (vx1 > vx0 && vy1 > vy0) {
-        ctx.drawImage(fonte, vx0 * kx, vy0 * ky, (vx1 - vx0) * kx, (vy1 - vy0) * ky,
-          (dx + vx0) * dpr, (dy + vy0) * dpr, (vx1 - vx0) * dpr, (vy1 - vy0) * dpr);
-      }
-    }
-    nome.style.transform = 'translate3d(0,' + (-p * vh * .22).toFixed(1) + 'px,0)';
-    nome.style.opacity = lim(1 - p * 2.4).toFixed(3);
-    var so = lim(1 - p * 5);
-    for (var k = 0; k < somem.length; k++) { somem[k].style.opacity = so.toFixed(3); somem[k].style.visibility = so === 0 ? 'hidden' : ''; }
-    vin.style.opacity = lim(e * 1.1).toFixed(3);
-    var f = lim((p - .62) / .22);
-    fim.style.opacity = f.toFixed(3);
-    fim.style.transform = 'translate3d(0,' + ((1 - f) * 14).toFixed(1) + 'px,0)';
-    fim.style.visibility = f === 0 ? 'hidden' : '';
+
+  /* ciclo: uma peça premiada por vez em destaque */
+  var ordem = [3, 0, 4, 1, 5, 2], k = 0, timer = null;
+  function acende(i) {
+    cards.forEach(function (c, j) { c.classList.toggle('on', j === i); });
+    h.classList.add('foco');
+    leg.classList.add('muda');
+    setTimeout(function () { q.textContent = cards[i].dataset.q; p.textContent = cards[i].dataset.p; leg.classList.remove('muda'); }, 350);
   }
-  function laco() {
-    var d = alvo - atual;
-    atual = Math.abs(d) < .0004 ? alvo : atual + d * .14;
-    aplica(atual);
-    if (atual !== alvo) requestAnimationFrame(laco); else rodando = false;
+  function ciclo() {
+    acende(ordem[k]);
+    timer = setInterval(function () { if (d.hidden) return; k = (k + 1) % ordem.length; acende(ordem[k]); }, 5000);
   }
-  function rolou() {
-    alvo = lim((scrollY - topo) / total);
-    if (!rodando && alvo !== atual) { rodando = true; requestAnimationFrame(laco); }
+
+  if (parado || !window.gsap) { h.classList.add('pronto'); return; }
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+
+  /* abertura: todas no centro como um maço, depois cada uma voa para o seu lugar */
+  function abrir() {
+    var hr = h.getBoundingClientRect(), cx = hr.left + hr.width / 2, cy = hr.top + hr.height * .52;
+    var tl = gsap.timeline({ defaults: { ease: 'expo.inOut' } });
+    cards.forEach(function (c, i) {
+      var r = c.getBoundingClientRect();
+      gsap.set(c, { x: cx - (r.left + r.width / 2), y: cy - (r.top + r.height / 2), rotation: (i % 2 ? 1 : -1) * (3 + i * 1.6), scale: .86, zIndex: 10 - i });
+    });
+    var sp = new SplitText(h.querySelector('.hm-nome'), { type: 'chars', charsClass: 'ch' });
+    var resto = [h.querySelector('.hm-sup'), leg, h.querySelector('.hm-bts')];
+    gsap.set(sp.chars, { yPercent: 105, opacity: 0 });
+    gsap.set(resto, { opacity: 0, y: 14 });
+    h.classList.add('pronto');
+    tl.to(cards, { x: 0, y: 0, rotation: 0, scale: 1, duration: 1.1, stagger: { each: .045, from: 'end' }, clearProps: 'zIndex' }, .15)
+      .to(sp.chars, { yPercent: 0, opacity: 1, duration: .8, ease: 'expo.out', stagger: .035 }, .55)
+      .to(resto, { opacity: 1, y: 0, duration: .6, ease: 'power2.out', stagger: .08 }, .85)
+      .add(function () { gsap.set(cards, { clearProps: 'scale' }); setTimeout(ciclo, 1200); });
   }
-  addEventListener('scroll', rolou, { passive: true });
-  var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(medir, 120); });
-  medir();
-  /* carrega as duas versões já decodificadas; enquanto isso, a <img> normal fica visível */
-  function bitmap(src) {
-    return fetch(src).then(function (r) { return r.blob(); }).then(function (b) {
-      return window.createImageBitmap ? createImageBitmap(b) : new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.src = URL.createObjectURL(b); });
+
+  /* rolagem: as alas se afastam e o nome sobe, tudo amarrado na barra (scrub) */
+  function rolagem() {
+    var mm = gsap.matchMedia();
+    mm.add({ deitada: '(min-aspect-ratio: 1/1)', empe: '(max-aspect-ratio: 1/1)' }, function (ctx) {
+      var dz = ctx.conditions.deitada;
+      var st = { trigger: h, start: 'top top', end: 'bottom top', scrub: .6 };
+      gsap.to('.hm-ae', dz ? { xPercent: -22, opacity: .15, scrollTrigger: st } : { yPercent: -18, opacity: .15, scrollTrigger: st });
+      gsap.to('.hm-ad', dz ? { xPercent: 22, opacity: .15, scrollTrigger: st } : { yPercent: 18, opacity: .15, scrollTrigger: st });
+      gsap.to(txt, { yPercent: -16, opacity: 0, ease: 'none', scrollTrigger: { trigger: h, start: 'top top', end: '70% top', scrub: .6 } });
     });
   }
-  Promise.all([bitmap('img/hero/ozzy-m.webp'), bitmap('img/hero/ozzy.webp')]).then(function (bs) {
-    pequena = bs[0]; grande = bs[1];
-    pin.insertBefore(cv, vin); h.classList.add('cv-ok'); ultP = -1; aplica(atual);
-  }).catch(function () {});
+
+  var imgs = cards.map(function (c) { return c.querySelector('img'); });
+  var prontas = Promise.all(imgs.map(function (im) { return im.decode ? im.decode().catch(function () {}) : null; }));
+  var fontes = d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve();
+  /* espera as fotos e a fonte, mas nunca mais que 700 ms */
+  Promise.race([Promise.all([prontas, fontes]), new Promise(function (ok) { setTimeout(ok, 700); })]).then(function () {
+    abrir(); rolagem();
+  });
 })();

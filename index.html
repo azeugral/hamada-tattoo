@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('hm-ok')},3000)</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hamada Tattoo · Realismo e retrato premiado em Curitiba</title>
@@ -16,7 +17,7 @@
 <link rel="preload" href="fonts/zen-old-mincho.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css?v=2">
-<link rel="stylesheet" href="css/cliente.css?v=4">
+<link rel="stylesheet" href="css/cliente.css?v=6">
 </head>
 <body data-wa="5541997209650" data-quem="Hamada" data-nome="Hamada">
 
@@ -36,16 +37,22 @@
 </nav>
 
 <main>
-<section class="hero hz" id="inicio">
-  <div class="hz-pin">
-    <h1 class="hz-nome">Hamada</h1>
-    <p class="hz-rot hz-re hz-some"><b>Realismo</b><span>Retrato em preto e cinza</span></p>
-    <p class="hz-rot hz-rd hz-some"><b>Curitiba, PR</b><span>Premiado em 4 convenções</span></p>
-    <div class="hz-peca"><img src="img/hero/ozzy.webp" srcset="img/hero/ozzy-m.webp 1080w, img/hero/ozzy.webp 2160w" sizes="(max-width:700px) 160vw, 90vw" alt="Retrato do Ozzy Osbourne na perna, melhor retrato na Go Make Fest 2025" width="2160" height="2880" fetchpriority="high" draggable="false"></div>
-    <i class="hz-vin" aria-hidden="true"></i>
-    <p class="hz-leg hz-some">Ozzy · Melhor retrato · Go Make Fest 2025</p>
-    <div class="hz-bts hz-some"><a class="bt bt-cor" href="#marcar">Pedir orçamento</a><a class="bt bt-linha" href="#trabalhos">Ver trabalhos</a></div>
-    <div class="hz-fim"><p>Cada retrato começa com um traço e termina contando uma história.</p><a class="bt bt-cor" href="#marcar">Pedir orçamento</a></div>
+<section class="hero hm" id="inicio">
+  <div class="hm-ala hm-ae">
+      <figure class="hm-c e0" data-q="Bela Lugosi" data-p="Portrait 2025 · Art Ink Colombo"><img src="img/p/DOWx4yQCSfr_1.webp" alt="Bela Lugosi, tatuagem premiada: Portrait 2025 · Art Ink Colombo" width="720" height="900" fetchpriority="high" draggable="false"></figure>
+      <figure class="hm-c e1" data-q="Curupira" data-p="Cultura Brasileira 2026 · Art Ink Colombo"><img src="img/p/DdHI9icFf6S_1.webp" alt="Curupira, tatuagem premiada: Cultura Brasileira 2026 · Art Ink Colombo" width="720" height="900" fetchpriority="high" draggable="false"></figure>
+      <figure class="hm-c e2" data-q="Cowboy" data-p="Portrait 2026 · Art Ink Colombo"><img src="img/p/Dc_jxoEI8w_.webp" alt="Cowboy, tatuagem premiada: Portrait 2026 · Art Ink Colombo" width="720" height="900" fetchpriority="high" draggable="false"></figure>
+  </div>
+  <div class="hm-ala hm-ad">
+      <figure class="hm-c d0" data-q="Ozzy" data-p="Melhor retrato 2025 · Go Make Fest"><img src="img/p/DMqT4ZzPhq__1.webp" alt="Ozzy, tatuagem premiada: Melhor retrato 2025 · Go Make Fest" width="720" height="900" fetchpriority="high" draggable="false"></figure>
+      <figure class="hm-c d1" data-q="Notorious B.I.G." data-p="Melhor portrait 2025 · Araucária Tattoo Fest"><img src="img/pr/DGT8JSXv4kO.webp" alt="Notorious B.I.G., tatuagem premiada: Melhor portrait 2025 · Araucária Tattoo Fest" width="720" height="900" fetchpriority="high" draggable="false"></figure>
+      <figure class="hm-c d2" data-q="2Pac" data-p="Retrato 2025 · Expo Tattoo Fazenda"><img src="img/p/DHl8o3qvg6F_1.webp" alt="2Pac, tatuagem premiada: Retrato 2025 · Expo Tattoo Fazenda" width="720" height="900" fetchpriority="high" draggable="false"></figure>
+  </div>
+  <div class="hm-txt">
+    <p class="hm-sup">Realismo premiado · Curitiba, PR</p>
+    <h1 class="hm-nome">Hamada</h1>
+    <p class="hm-leg" aria-live="polite"><span id="hmQ">Ozzy</span><b id="hmP">Melhor retrato 2025 · Go Make Fest</b></p>
+    <div class="hm-bts"><a class="bt bt-cor" href="#marcar">Pedir orçamento</a><a class="bt bt-linha" href="#premios">Ver os prêmios</a></div>
   </div>
 </section>
 
@@ -181,8 +188,12 @@
 
 <script>window.ESTILOS={retratos:'Retrato',feras:'Feras',fe:'Fé',fech:'Fechamento',cor:'Colorido'};</script>
 <script src="js/pecas.js"></script>
-<script src="js/fundo.js?v=2"></script>
-<script src="js/hero.js?v=4"></script>
-<script src="js/main.js?v=3"></script>
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/vendor/SplitText.min.js"></script>
+<script src="js/vendor/lenis.min.js"></script>
+<script type="module" src="js/fundo.js?v=4"></script>
+<script src="js/hero.js?v=5"></script>
+<script src="js/main.js?v=4"></script>
 </body>
 </html>
