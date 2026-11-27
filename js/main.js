@@ -1,21 +1,6 @@
 (function () {
   var d = document;
 
-  /* ---------- hero: a peça do quadro troca a cada 4,3 s com uma cortina de baixo para cima ---------- */
-  var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var tela = d.getElementById('tela'), quadros = [].slice.call(tela.querySelectorAll('img')), leg = d.getElementById('hero-peca'), qi = 0;
-  quadros.forEach(function (q) { q.decode && q.decode().catch(function () {}); });
-  function troca() {
-    if (d.hidden) return;
-    var velha = quadros[qi]; qi = (qi + 1) % quadros.length; var nova = quadros[qi];
-    nova.classList.add('entra'); leg.classList.add('muda');
-    setTimeout(function () { leg.textContent = nova.dataset.leg; leg.classList.remove('muda'); }, 450);
-    setTimeout(function () { velha.classList.remove('on'); nova.classList.remove('entra'); nova.classList.add('on'); }, 1150);
-  }
-  function legenda(img) { leg.classList.add('muda'); setTimeout(function () { leg.textContent = img.dataset.leg; leg.classList.remove('muda'); }, 450); }
-  /* tinta do Veríssimo (WebGL); sem WebGL, cai na cortina */
-  if (!reduz && !(window.tinta && window.tinta(tela, legenda))) setInterval(troca, 4300);
-
   /* ---------- topo e gaveta ---------- */
   var topo = d.getElementById('topo'), gav = d.getElementById('gaveta'), burger = d.getElementById('burger');
   function rolar() { topo.classList.toggle('solido', scrollY > 30 || !gav.hidden); }
