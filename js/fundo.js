@@ -1,4 +1,4 @@
-/* Fundo do site do Hamada: fumaça de tinta azul-noite se mexendo devagar atrás de tudo (WebGL, meia resolução, 30 qps). */
+/* Fundo do site do Hamada: fumaça de tinta azul-noite se mexendo devagar atrás de tudo (WebGL a 40% da resolução, 25 qps, parado enquanto a página rola). */
 (function () {
   var cv = document.createElement('canvas'); cv.className = 'fundo'; cv.setAttribute('aria-hidden', 'true');
   var gl = cv.getContext('webgl', { alpha: false, antialias: false, depth: false, powerPreference: 'low-power' });
@@ -27,7 +27,7 @@
   var lp = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
   var uR = gl.getUniformLocation(pr, 'r'), uT = gl.getUniformLocation(pr, 't');
   document.body.prepend(cv);
-  var K = .5, parado = matchMedia('(prefers-reduced-motion: reduce)').matches, ult = 0, t0 = performance.now();
+  var K = .4, rolando = 0, parado = matchMedia('(prefers-reduced-motion: reduce)').matches, ult = 0, t0 = performance.now();
   function tam() {
     var W = Math.max(2, Math.round(innerWidth * K)), H = Math.max(2, Math.round(innerHeight * K));
     if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; gl.viewport(0, 0, W, H); }
@@ -36,9 +36,10 @@
   function desenha(ms) { gl.uniform1f(uT, 12 + (ms - t0) / 1000); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
   function laco(ms) {
     requestAnimationFrame(laco);
-    if (document.hidden || ms - ult < 33) return;
+    if (document.hidden || ms - ult < 40 || ms - rolando < 220) return;
     ult = ms; desenha(ms);
   }
+  addEventListener('scroll', function () { rolando = performance.now(); }, { passive: true });
   tam(); desenha(t0);
   addEventListener('resize', function () { tam(); desenha(performance.now()); });
   if (!parado) requestAnimationFrame(laco);

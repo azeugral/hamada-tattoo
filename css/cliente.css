@@ -23,8 +23,11 @@ body{background:var(--bg)}
 /* hero: nome gigante + zoom no traço */
 .hero.hz{display:block;min-height:0;height:250vh;height:250svh;padding:0;background:none;overflow:clip;text-align:center}
 .hz .hz-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;--nh:min(23.5vw,31svh);--ph:calc(100svh - 62px - var(--nh) * .92 - 100px)}
-.hz .hz-nome{position:absolute;left:0;right:0;top:calc(62px + 1svh);z-index:1;font:600 var(--nh)/.86 var(--tit);letter-spacing:-.015em;white-space:nowrap;color:var(--osso);will-change:transform,opacity;animation:hzN 1s var(--ease) both}
+.hz .hz-nome{position:absolute;backface-visibility:hidden;left:0;right:0;top:calc(62px + 1svh);z-index:1;font:600 var(--nh)/.86 var(--tit);letter-spacing:-.015em;white-space:nowrap;color:var(--osso);will-change:transform,opacity;animation:hzN 1s var(--ease) both}
 .hz .hz-peca{position:absolute;z-index:2;left:50%;top:calc(62px + var(--nh) * .92);height:var(--ph);aspect-ratio:3/4;margin-left:calc(var(--ph) * -.375);transform-origin:47% 33%;will-change:transform;box-shadow:0 0 0 1px rgba(141,175,255,.28),0 50px 90px -30px #000,0 0 120px -20px rgba(70,110,255,.35);animation:hzP 1.1s var(--ease) .1s both}
+.hz .hz-peca.zoom{box-shadow:none}
+.hz .hz-cv{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;display:block}
+.hz.cv-ok .hz-peca img{visibility:hidden}
 .hz .hz-peca img{width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none}
 .hz .hz-vin{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(ellipse 70% 62% at 50% 50%,transparent 40%,rgba(5,7,13,.92) 100%)}
 .hz .hz-rot{position:absolute;z-index:2;top:calc(62px + var(--nh) * .92 + var(--ph) * .3);display:flex;flex-direction:column;gap:6px;font:500 12px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--apoio);animation:hzF .8s linear .6s both}

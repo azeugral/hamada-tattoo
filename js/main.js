@@ -27,7 +27,7 @@
   PECAS.forEach(function (p, i) {
     var f = d.createElement('figure'); f.className = 'item'; f.tabIndex = 0; f.dataset.i = i;
     f.setAttribute('role', 'button'); f.setAttribute('aria-label', 'Ampliar: ' + p.l);
-    f.innerHTML = '<div class="fr"><img src="img/p/' + p.c + '.webp" alt="' + p.l + ', tatuagem de ' + d.body.dataset.nome + '" width="720" height="900" draggable="false"></div>';
+    f.innerHTML = '<div class="fr"><img src="img/p/' + p.c + '.webp" alt="' + p.l + ', tatuagem de ' + d.body.dataset.nome + '" width="720" height="900" draggable="false" decoding="async"></div>';
     grade.appendChild(f);
   });
   var itens = [].slice.call(grade.children);
